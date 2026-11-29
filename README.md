@@ -66,4 +66,5 @@
 
 &#x09;如果想要删除当前WiFi配置，长按开发板上的BOOT按键5s即可。
 	即使隐藏猫咪也能正常投屏到小屏幕上。
+<img width="240" height="240" alt="919d4c47925df69ad3c51fc4f048b858" src="https://github.com/user-attachments/assets/dbde5785-a927-4910-bda7-3d1406db68b7" />
 
