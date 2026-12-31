@@ -2,7 +2,7 @@
 
 
 a = Analysis(
-    ['桌宠投屏工具.py'],
+    ['DeskPet-Cast-Tool.py'],
     pathex=[],
     binaries=[],
     datas=[],
@@ -22,7 +22,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='桌宠投屏工具',
+    name='DeskPet-Cast-Tool',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

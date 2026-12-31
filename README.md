@@ -7,7 +7,7 @@
 | 目录 | 内容 |
 | --- | --- |
 | [`firmware/DeskPet`](firmware/DeskPet) | ESP32 固件（Arduino C++）：WiFi 配网 / TCP 接收 / JPEGDEC 解码 / SPI DMA 推屏 |
-| [`bridge`](bridge) | Python 桥接程序 `桌宠投屏工具.py`：WebSocket 接前端，合成/差分/JPEG 编码后经 TCP 发给 ESP32 |
+| [`bridge`](bridge) | Python 桥接程序 `DeskPet-Cast-Tool.py`：WebSocket 接前端，合成/差分/JPEG 编码后经 TCP 发给 ESP32 |
 | [`bongocat`](bongocat) | 修改版 BongoCat **v2.4.2**（纯 Rust / GPUI / D3D11）：采集合成画面并推送给桥接程序 |
 
 > 本仓库的 BongoCat 端基于开源项目 [ayangweb/BongoCat](https://github.com/ayangweb/BongoCat) `v2.4.2` 修改，遵循 **Apache License 2.0**，详见文末[开源协议与致谢](#开源协议与致谢)。
@@ -16,19 +16,34 @@
 
 ## 下载导航
 
-> 发布页：<https://github.com/hcypanda/ESP32_BongoCat-Wireless-Display/releases/latest>｜国内加速：<https://gh-proxy.com/https://github.com/hcypanda/ESP32_BongoCat-Wireless-Display/releases/latest>
+**快速下载：** [下载安装包 DeskPet-Cast-Tool.exe](../../releases/latest/download/DeskPet-Cast-Tool.exe) ｜ [BongoCat 便携包](../../releases/latest/download/BongoCat-portable.zip) ｜ [Releases](../../releases)
 
-| 下载内容 | GitHub Releases | 国内加速镜像 |
-| --- | --- | --- |
-| BongoCat 2.4.2 源码（压缩包） | [下载](https://github.com/hcypanda/ESP32_BongoCat-Wireless-Display/releases/download/v1.0.0/BongoCat-2.4.2-source.zip) | [国内下载](https://gh-proxy.com/https://github.com/hcypanda/ESP32_BongoCat-Wireless-Display/releases/download/v1.0.0/BongoCat-2.4.2-source.zip) |
-| 桌宠投屏工具源码（压缩包） | [下载](https://github.com/hcypanda/ESP32_BongoCat-Wireless-Display/releases/download/v1.0.0/DeskPet-Cast-Tool-source.zip) | [国内下载](https://gh-proxy.com/https://github.com/hcypanda/ESP32_BongoCat-Wireless-Display/releases/download/v1.0.0/DeskPet-Cast-Tool-source.zip) |
-| ESP32 固件源码（压缩包） | [下载](https://github.com/hcypanda/ESP32_BongoCat-Wireless-Display/releases/download/v1.0.0/ESP32-DeskPet-source.zip) | [国内下载](https://gh-proxy.com/https://github.com/hcypanda/ESP32_BongoCat-Wireless-Display/releases/download/v1.0.0/ESP32-DeskPet-source.zip) |
-| BongoCat 2.4.2 可执行文件（exe，需配合同目录 resources/models） | [下载](https://github.com/hcypanda/ESP32_BongoCat-Wireless-Display/releases/download/v1.0.0/BongoCat-2.4.2.exe) | [国内下载](https://gh-proxy.com/https://github.com/hcypanda/ESP32_BongoCat-Wireless-Display/releases/download/v1.0.0/BongoCat-2.4.2.exe) |
-| BongoCat 2.4.2 完整便携包（exe + 模型资源，推荐） | [下载](https://github.com/hcypanda/ESP32_BongoCat-Wireless-Display/releases/download/v1.0.0/BongoCat-2.4.2-portable.zip) | [国内下载](https://gh-proxy.com/https://github.com/hcypanda/ESP32_BongoCat-Wireless-Display/releases/download/v1.0.0/BongoCat-2.4.2-portable.zip) |
-| 桌宠投屏工具可执行文件（exe） | [下载](https://github.com/hcypanda/ESP32_BongoCat-Wireless-Display/releases/download/v1.0.0/DeskPet-Cast-Tool.exe) | [国内下载](https://gh-proxy.com/https://github.com/hcypanda/ESP32_BongoCat-Wireless-Display/releases/download/v1.0.0/DeskPet-Cast-Tool.exe) |
-| ESP32 烧录文件（bin，烧录地址 0x0） | [下载](https://github.com/hcypanda/ESP32_BongoCat-Wireless-Display/releases/download/v1.0.0/ESP32-DeskPet-firmware.bin) | [国内下载](https://gh-proxy.com/https://github.com/hcypanda/ESP32_BongoCat-Wireless-Display/releases/download/v1.0.0/ESP32-DeskPet-firmware.bin) |
+| 下载内容 | 下载 |
+| --- | --- |
+| BongoCat 2.4.2 源码（压缩包） | [下载](../../releases/latest/download/BongoCat-source.zip) |
+| DeskPet-Cast-Tool 源码（压缩包） | [下载](../../releases/latest/download/DeskPet-Cast-Tool-source.zip) |
+| ESP32 固件源码（压缩包） | [下载](../../releases/latest/download/ESP32-DeskPet-source.zip) |
+| BongoCat 2.4.2 可执行文件（exe，需配合同目录 resources/models） | [下载](../../releases/latest/download/BongoCat.exe) |
+| BongoCat 2.4.2 完整便携包（exe + 模型资源，推荐） | [下载](../../releases/latest/download/BongoCat-portable.zip) |
+| DeskPet-Cast-Tool 可执行文件（exe） | [下载](../../releases/latest/download/DeskPet-Cast-Tool.exe) |
+| ESP32 烧录文件（bin，烧录地址 0x0） | [下载](../../releases/latest/download/ESP32-DeskPet-firmware.bin) |
 
-> 源码压缩包内只包含源码；`ESP32-DeskPet-firmware.bin` 为合并后的完整烧录镜像，使用 Flash Download Tools / esptool 烧录到地址 `0x0` 即可（ESP32-S3，Flash 4MB）。国内镜像为 GitHub 加速代理，若无法访问请改用 GitHub Releases 页面下载。
+> 下载链接统一使用 `releases/latest/download/<资产名>`，不写死版本号：以后发布新版本时，只要保持以上 7 个资产文件名不变，表格和链接就会自动指向最新 Release，不会出现文字与文件错配；只有新增或改名资产时才需要同步修改本表。
+
+> `ESP32-DeskPet-firmware.bin` 为合并后的完整烧录镜像，使用 Flash Download Tools / esptool 烧录到地址 `0x0` 即可（ESP32-S3，Flash 4MB）。
+
+<details>
+<summary>GitHub 直连较慢？备用加速镜像（gh-proxy，可能较慢）</summary>
+
+- [BongoCat 2.4.2 源码（压缩包）](https://gh-proxy.com/https://github.com/hcypanda/ESP32_BongoCat-Wireless-Display/releases/latest/download/BongoCat-source.zip)
+- [DeskPet-Cast-Tool 源码（压缩包）](https://gh-proxy.com/https://github.com/hcypanda/ESP32_BongoCat-Wireless-Display/releases/latest/download/DeskPet-Cast-Tool-source.zip)
+- [ESP32 固件源码（压缩包）](https://gh-proxy.com/https://github.com/hcypanda/ESP32_BongoCat-Wireless-Display/releases/latest/download/ESP32-DeskPet-source.zip)
+- [BongoCat 2.4.2 可执行文件（exe，需配合同目录 resources/models）](https://gh-proxy.com/https://github.com/hcypanda/ESP32_BongoCat-Wireless-Display/releases/latest/download/BongoCat.exe)
+- [BongoCat 2.4.2 完整便携包（exe + 模型资源，推荐）](https://gh-proxy.com/https://github.com/hcypanda/ESP32_BongoCat-Wireless-Display/releases/latest/download/BongoCat-portable.zip)
+- [DeskPet-Cast-Tool 可执行文件（exe）](https://gh-proxy.com/https://github.com/hcypanda/ESP32_BongoCat-Wireless-Display/releases/latest/download/DeskPet-Cast-Tool.exe)
+- [ESP32 烧录文件（bin，烧录地址 0x0）](https://gh-proxy.com/https://github.com/hcypanda/ESP32_BongoCat-Wireless-Display/releases/latest/download/ESP32-DeskPet-firmware.bin)
+
+</details>
 
 ## 功能特性
 
@@ -60,8 +75,8 @@ ESP32_BongoCat-Wireless-Display/
 ├── firmware/
 │   └── DeskPet/                 # ESP32 Arduino 工程（DeskPet.ino 等）
 ├── bridge/
-│   ├── 桌宠投屏工具.py           # Python 桥接主程序
-│   ├── 桌宠投屏工具.spec         # PyInstaller 打包配置
+│   ├── DeskPet-Cast-Tool.py           # Python 桥接主程序
+│   ├── DeskPet-Cast-Tool.spec         # PyInstaller 打包配置
 │   ├── hook_stdio.py            # 控制台编码兼容钩子
 │   ├── blue-new.ico
 │   └── requirements.txt
@@ -115,15 +130,15 @@ ESP32_BongoCat-Wireless-Display/
 ```bash
 cd bridge
 python -m pip install -r requirements.txt
-python 桌宠投屏工具.py
+python DeskPet-Cast-Tool.py
 ```
 
 - Windows 下建议以管理员身份运行控制台，便于 mDNS 发现 `bongocat.local`；
 - 无法自动发现 ESP32 时，程序会提示手动输入屏幕上的 IP；
 - 启动后监听 `ws://0.0.0.0:8765`，并连接 ESP32 的 TCP 81 端口；
-- 也提供了 PyInstaller 打包配置 `桌宠投屏工具.spec`，可自行构建 `桌宠投屏工具.exe`。
+- 也提供了 PyInstaller 打包配置 `DeskPet-Cast-Tool.spec`，可自行构建 `DeskPet-Cast-Tool.exe`。
 
-> 也可使用 ESP32-Work 中的预编译 `桌宠投屏工具.exe`（与本仓库 `bridge/桌宠投屏工具.py` 对应的版本），但需注意不要同时运行多个桥接进程，否则会因 8765 端口被占用而失败。
+> 也可使用 ESP32-Work 中的预编译 `DeskPet-Cast-Tool.exe`（与本仓库 `bridge/DeskPet-Cast-Tool.py` 对应的版本），但需注意不要同时运行多个桥接进程，否则会因 8765 端口被占用而失败。
 
 ### 3. 运行 BongoCat（修改版 2.4.2）
 
@@ -150,7 +165,7 @@ BongoCat-2.4.2/
 
 ### 4. 使用步骤
 
-1. 先启动 `桌宠投屏工具.py`（或对应 `桌宠投屏工具.exe`），看到 `WebSocket 服务已启动` 并等待前端连接；
+1. 先启动 `DeskPet-Cast-Tool.py`（或对应 `DeskPet-Cast-Tool.exe`），看到 `WebSocket 服务已启动` 并等待前端连接；
 2. 启动 `bongocat-app.exe`；
 3. 打开 BongoCat 设置窗口 →「应用与系统」→ 打开 **「连接后端服务」**（默认关闭）；
 4. 桥接控制台出现 `Bongo Cat 已连接` / `前端投屏模式: 全合成帧` 后，ESP32 屏幕从 `Waiting for TCP` 切换到桌宠画面；
@@ -174,7 +189,7 @@ BongoCat-2.4.2/
 
 ### TCP（Python → ESP32，端口 81，协议 v1）
 
-24 字节小端包头（`protocol.h` 与 `桌宠投屏工具.py` 的 `struct.Struct('<2sBBHHHHIII')` 逐字节对齐）：
+24 字节小端包头（`protocol.h` 与 `DeskPet-Cast-Tool.py` 的 `struct.Struct('<2sBBHHHHIII')` 逐字节对齐）：
 
 ```text
 magic[2]='BC' | ver=1 | type | x(uint16) | y(uint16) | w(uint16) | h(uint16)
@@ -201,7 +216,7 @@ BongoCat v2.4.2 已由上游从 Tauri/JS 重构为纯 Rust：GPUI 做设置界�
    - 支持开关控制：关闭时断开连接、清空队列、停止抓帧。
 3. `crates/bongocat-app/src/main.rs`：在 Windows 主帧循环中每约 48 ms 请求抓帧（仅开关开启且桥接已连接时），并每 400 ms 轻量读取开关状态。
 4. 设置与配置：`SystemConfig` 新增 `connect_backend: bool`（`serde(default)`，兼容旧配置）；设置界面「应用与系统」新增「连接后端服务」开关；同步更新设置协议/客户端/服务、错误码、9 种语言文案与快照字段。
-5. `bridge/桌宠投屏工具.py`：增加 `composite` 握手与全合成帧处理路径；修复重连首帧为 `BC_TILE` 导致与等待页重叠的问题；其余保持原图层模式兼容。
+5. `bridge/DeskPet-Cast-Tool.py`：增加 `composite` 握手与全合成帧处理路径；修复重连首帧为 `BC_TILE` 导致与等待页重叠的问题；其余保持原图层模式兼容。
 
 > 上游 BongoCat 的 `AGENTS.md`、`docs/`、`plugins/` 等未改动；本次未执行 `git commit`/发布上游插件等操作。
 
