@@ -2,7 +2,7 @@
 
 
 a = Analysis(
-    ['SMtool.py'],
+    ['桌宠投屏工具.py'],
     pathex=[],
     binaries=[],
     datas=[],
@@ -22,7 +22,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='SMtool',
+    name='桌宠投屏工具',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
