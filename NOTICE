@@ -1,0 +1,28 @@
+ESP32_BongoCat-Wireless-Display
+Copyright (c) 2026 hcypanda and contributors
+
+This repository contains modified source code and resources derived from:
+
+  BongoCat
+  Copyright (c) ayangweb and contributors
+  Version: v2.4.2 (commit 06318a5ad34ddba5b21647be83b50e73f43ce5df)
+  Source: https://github.com/ayangweb/BongoCat
+  License: Apache License, Version 2.0 (see bongocat/LICENSE)
+
+The BongoCat-derived directory in this repository is `bongocat/`.
+Modifications made by this project (not present in the upstream project):
+  - Added composited overlay frame readback to the Windows D3D11 renderer.
+  - Added the `backend_cast` worker for ESP32 casting over a local WebSocket.
+  - Added the `system.connect_backend` configuration option and its settings UI switch.
+  - Added standard-library image/WebSocket support in bongocat-app for the casting path.
+
+These modifications are provided under the Apache License, Version 2.0.
+They are not endorsed by or affiliated with the upstream BongoCat author.
+
+The `bongocat/vendor/` and `bongocat/resources/models/` directories originate
+from the upstream repository and remain subject to their own licenses and
+attribution requirements (including Live2D Cubism Core terms where applicable).
+
+The ESP32 firmware in `firmware/DeskPet/` and the Python bridge in `bridge/`
+are original work of this project and are also provided under the Apache
+License, Version 2.0.
