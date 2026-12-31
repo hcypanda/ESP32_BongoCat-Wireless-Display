@@ -16,7 +16,7 @@
 
 ## 下载导航
 
-**快速下载：** [下载安装包 DeskPet-Cast-Tool.exe](../../releases/latest/download/DeskPet-Cast-Tool.exe) ｜ [BongoCat 便携包](../../releases/latest/download/BongoCat-portable.zip) ｜ [Releases](../../releases)
+**发布页导航：** [Releases](../../releases)
 
 | 下载内容 | 下载 |
 | --- | --- |
@@ -27,8 +27,6 @@
 | BongoCat 2.4.2 完整便携包（exe + 模型资源，推荐） | [下载](../../releases/latest/download/BongoCat-portable.zip) |
 | DeskPet-Cast-Tool 可执行文件（exe） | [下载](../../releases/latest/download/DeskPet-Cast-Tool.exe) |
 | ESP32 烧录文件（bin，烧录地址 0x0） | [下载](../../releases/latest/download/ESP32-DeskPet-firmware.bin) |
-
-> 下载链接统一使用 `releases/latest/download/<资产名>`，不写死版本号：以后发布新版本时，只要保持以上 7 个资产文件名不变，表格和链接就会自动指向最新 Release，不会出现文字与文件错配；只有新增或改名资产时才需要同步修改本表。
 
 > `ESP32-DeskPet-firmware.bin` 为合并后的完整烧录镜像，使用 Flash Download Tools / esptool 烧录到地址 `0x0` 即可（ESP32-S3，Flash 4MB）。
 
